@@ -1,14 +1,28 @@
-# OMBU Renovaciones · sitio web y panel de edición
+# OMBU Renovaciones · sitio en WordPress
 
-Sitio de **OMBU Renovaciones** (Medellín) y un panel para editar textos, fotos, servicios, proyectos y blog sin tocar código. Misma estructura que el proyecto Wanna Go.
+Sitio de **OMBU Renovaciones** (Medellín) en WordPress, con un tema propio (`wordpress/ombu/`).
 
 | | Dirección |
 |---|---|
 | Sitio | https://omburenovaciones.com/ |
-| Panel de edición | https://omburenovaciones.com/admin/ |
-| Panel en modo demo (no guarda) | https://omburenovaciones.com/admin/?demo |
+| Editar contenido | https://omburenovaciones.com/wp-admin/ → menú **Contenido OMBU** |
 
 ## Cómo funciona
+
+- El tema arma todas las páginas con las mismas direcciones de antes (`/nosotros.html`, `/servicios/diseno.html`…).
+- Textos, fotos, servicios, proyectos, blog, documentos legales y datos de contacto se editan en **Contenido OMBU**
+  y se guardan en la base de WordPress. Los cambios se ven al guardar. Las fotos nuevas van a la biblioteca de medios.
+- El formulario de contacto guarda cada solicitud (Contenido OMBU → Solicitudes) y envía un aviso al correo de
+  «Datos generales» (o al correo del administrador de WordPress).
+- Cambios de diseño o código: editar `wordpress/ombu/` o `assets/`, hacer push; GitHub Actions arma el tema
+  (`python3 herramientas/fotos.py && python3 herramientas/tema.py`) y lo sube por FTP a `wp-content/themes/ombu/`.
+
+## Historia (ya no se usa)
+
+Antes el sitio era estático, generado con `herramientas/generar.py`, con un panel sobre Supabase (`panel/`, `supabase/`).
+
+## Referencia del sitio estático
+
 
 1. **El panel** (`/admin`) guarda en **Supabase** lo que se edita.
 2. **«Publicar cambios»** llama a la función `publicar`, que le pide a GitHub construir el sitio.
