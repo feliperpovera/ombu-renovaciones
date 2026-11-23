@@ -5,7 +5,6 @@
   'use strict';
 
   var WA = document.body.dataset.wa;
-  var IMG = (document.body.dataset.root || './') + 'fotos/';
   var PROYECTOS = window.OMBU_PROYECTOS || [];
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -32,7 +31,8 @@
 
   /* ---------- Proyectos: tarjetas con comparador ----------
      Cada <ul data-proj="slug,slug"> recibe las tarjetas de esos proyectos (assets/js/proyectos.js). */
-  function url(f, chica) { return IMG + f[0] + (chica ? '-800' : '') + '.webp'; }
+  // Cada foto: [url grande, ancho, alto, url de 800 px]
+  function url(f, chica) { return chica && f[3] ? f[3] : f[0]; }
   function srcset(f) { return url(f, true) + ' ' + Math.min(f[1], 800) + 'w, ' + url(f) + ' ' + f[1] + 'w'; }
   var porSlug = {};
   PROYECTOS.forEach(function (p) { porSlug[p.slug] = p; });
@@ -378,17 +378,14 @@
       var enlace = waLink(text);
       window.open(enlace, '_blank', 'noopener');
       $('#form-wa').href = enlace;
-      // Copia en el panel (Solicitudes), si Supabase está conectado
-      var sb = window.OMBU_SUPABASE || {};
-      if (sb.url && sb.clave) {
-        fetch(sb.url + '/rest/v1/solicitudes', {
+      // Copia en el admin de WordPress (Contenido OMBU → Solicitudes)
+      if (document.body.dataset.form) {
+        fetch(document.body.dataset.form, {
           method: 'POST',
-          headers: { apikey: sb.clave, Authorization: 'Bearer ' + sb.clave, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
-          body: JSON.stringify({ origen: 'contacto', nombre: t('nombre') + ' ' + t('apellido'), whatsapp: t('celular'), ciudad: t('ciudad'), tipo: espacio, mensaje: t('mensaje') }),
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre: t('nombre') + ' ' + t('apellido'), whatsapp: t('celular'), ciudad: t('ciudad'), tipo: espacio, mensaje: t('mensaje') }),
         }).catch(function () {});
       }
-      var ok = $('#form-ok');
-      form.hidden = true; ok.hidden = false; ok.focus();
     });
   }
 })();

@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "construir": "python3 herramientas/fotos.py && python3 herramientas/generar.py",
+    "tema": "python3 herramientas/fotos.py && python3 herramientas/tema.py",
     "ver": "python3 -m http.server 8765 --directory dist",
     "semilla": "node herramientas/supabase/semilla.mjs",
     "bajar": "node herramientas/supabase/bajar.mjs"

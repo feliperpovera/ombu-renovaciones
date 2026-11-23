@@ -1006,7 +1006,7 @@ def pag_legal(archivo):
 def datos_proyectos():
     """assets/js/proyectos.js del sitio: fotos con medidas, para las tarjetas, la ficha y el visor."""
     def ph(f):
-        return [stem(f), *medida(f)]
+        return [f"/fotos/{stem(f)}.webp", *medida(f), f"/fotos/{stem(f)}-800.webp"]
     lista = [{"slug": p["url"], "nombre": p["nombre"], "tipo": p.get("tipo", ""), "servicios": p.get("servicios", ""), "descripcion": p.get("descripcion", ""),
               "par": [ph(p["foto_antes"]), ph(p["foto_despues"])] if p.get("foto_antes") and p.get("foto_despues") else None,
               "despues": [ph(f) for f in p["despues"]], "antes": [ph(f) for f in p["antes"]]} for p in PROYECTOS]
