@@ -522,7 +522,8 @@ function acceso(mensaje = '') {
       entrar.disabled = true;
       const { error } = await sb.auth.signInWithPassword({ email: email.value.trim().toLowerCase(), password: clave.value });
       entrar.disabled = false;
-      if (error) nota.textContent = 'Correo o contraseña incorrectos.';
+      // Solo un 400 es credencial mala; lo demás es que el servidor no responde (p. ej. Supabase pausado)
+      if (error) nota.textContent = error.status === 400 ? 'Correo o contraseña incorrectos.' : 'No hay conexión con el servidor del panel. Intenta de nuevo en unos minutos.';
     },
   }, h('h1', {}, 'Panel OMBU'), h('p', {}, 'Entra con tu correo y tu contraseña.'),
     h('label', { class: 'lbl', for: 'email' }, 'Correo'), email,
