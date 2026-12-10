@@ -25,6 +25,15 @@ function ombu_semilla($tabla) {
     return $out;
 }
 
+/** Campos que se agregaron al tema después de guardar el contenido: toman el valor inicial hasta que se editen. */
+function ombu_completar($guardado, $inicial, $nivel = 0) {
+    foreach ($inicial as $k => $x) {
+        if (!array_key_exists($k, $guardado)) $guardado[$k] = $x;
+        elseif ($nivel < 2 && is_array($x) && is_array($guardado[$k]) && !array_is_list($x)) $guardado[$k] = ombu_completar($guardado[$k], $x, $nivel + 1);
+    }
+    return $guardado;
+}
+
 function ombu_tabla($tabla) {
     static $cache = [];
     if (isset($cache[$tabla])) return $cache[$tabla];
@@ -32,6 +41,8 @@ function ombu_tabla($tabla) {
     if ($v === null) {
         $v = ombu_semilla($tabla);
         add_option('ombu_' . $tabla, $v, '', false);
+    } elseif ($tabla === 'paginas') {
+        $v = ombu_completar($v, ombu_semilla('paginas'));
     }
     return $cache[$tabla] = $v;
 }

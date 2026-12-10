@@ -47,7 +47,7 @@ export const PAGINAS = [
       { id: 'pie', nombre: 'Pie de página', campos: [
         T('Frase (parte normal)', 'frase'), T('Frase (parte en cursiva)', 'frase_em'), T('Texto de derechos', 'derechos'),
       ] },
-      { id: 'banda', nombre: 'Banda final', ayuda: 'La franja con foto que cierra casi todas las páginas.', campos: [
+      { id: 'banda', nombre: 'Banda final', ayuda: 'La franja con foto que cierra casi todas las páginas. Su botón abre WhatsApp.', campos: [
         ...cabeza(false), L('Texto', 'texto'), T('Botón', 'boton'), F('Foto de fondo'),
       ] },
       { id: 'atributos', nombre: '¿Por qué elegir OMBU? (atributos)', ayuda: 'Salen en Inicio y en Nosotros.', campos: [
@@ -89,7 +89,7 @@ export const PAGINAS = [
   {
     id: 'nosotros', nombre: 'Nosotros', ruta: 'nosotros.html',
     secciones: [
-      { id: 'portada', nombre: 'Portada', campos: [...cabeza(false), L('Texto', 'texto')] },
+      { id: 'portada', nombre: 'Portada', ayuda: 'La foto de fondo debería ser del equipo o de alguien diseñando. Horizontal, de 1600 px o más.', campos: [...cabeza(false), L('Texto', 'texto'), F('Foto de fondo')] },
       { id: 'quienes', nombre: 'Quiénes somos', campos: [...cabeza(), parrafos, F(), T('Descripción de la foto', 'alt')] },
       { id: 'diferencia', nombre: 'Lo que nos diferencia', ayuda: 'Los atributos se editan en «Datos generales».', campos: cabeza() },
       { id: 'proceso', nombre: 'Cómo trabajamos', campos: [
@@ -119,7 +119,7 @@ export const PAGINAS = [
   {
     id: 'proyectos', nombre: 'Proyectos (página general)', ruta: 'proyectos.html',
     secciones: [
-      { id: 'portada', nombre: 'Portada', campos: [...cabeza(false), L('Texto', 'texto'), T('Cifra', 'cifra'), T('Texto de la cifra', 'cifra_txt')] },
+      { id: 'portada', nombre: 'Portada', campos: [...cabeza(false), L('Texto', 'texto'), T('Cifra', 'cifra'), T('Texto de la cifra', 'cifra_txt'), F('Foto de fondo')] },
       { id: 'cta', nombre: 'Banda final', campos: [T('Botón', 'boton')] },
       seo,
     ],

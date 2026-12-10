@@ -18,6 +18,14 @@
 .bhero__title { font-size: var(--fs-3xl); max-width: 14ch; }
 .bhero__title em { display: block; color: var(--ombu-pizarra); }
 .bhero .lead { max-width: 52ch; }
+/* Portada con foto de fondo (Proyectos, Nosotros) */
+.bhero--foto { position: relative; isolation: isolate; overflow: hidden; padding-bottom: clamp(3rem, 2rem + 4vw, 5.5rem); background: var(--ombu-carbon); color: #fff; --text-soft: var(--ombu-lavanda); }
+.bhero__media, .bhero__media img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.bhero__media { z-index: -1; }
+.bhero__media img { object-fit: cover; }
+.bhero__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(54 56 64 / .9) 0%, rgb(54 56 64 / .78) 45%, rgb(54 56 64 / .5) 100%); }
+.bhero--foto .bhero__title em { color: var(--ombu-lavanda); }
+.bhero--foto .crumbs a:hover, .bhero--foto .crumbs [aria-current] { color: #fff; }
 
 .blist { padding-block: 2rem var(--section); display: grid; gap: 2rem; }
 

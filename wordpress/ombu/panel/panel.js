@@ -1,6 +1,6 @@
 // Contenido OMBU · editor dentro del admin de WordPress (menú «Contenido OMBU»).
 // Guarda en la base de WordPress y el sitio cambia enseguida. Las fotos van a la biblioteca de medios.
-import { PAGINAS } from './esquema.js?v=1';
+import { PAGINAS } from './esquema.js?v=2';
 
 const WP = window.OMBU_WP;
 const DEMO = false;

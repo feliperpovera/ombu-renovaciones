@@ -370,14 +370,22 @@
       var d = new FormData(form);
       var t = function (k) { return String(d.get(k) || '').trim(); };
       var espacio = t('espacio');
-      var text = 'Hola OMBU, soy ' + t('nombre') + ' ' + t('apellido') + ', de ' + t('ciudad') + '. Quiero transformar ' +
-        (espacio === 'Otro' ? 'un espacio' : 'mi ' + espacio.toLowerCase()) + '.';
-      if (t('mensaje')) text += '\n\nMi idea: ' + t('mensaje');
-      text += '\n\nMi celular: ' + t('celular');
-      text += '\n\nAutorizo el tratamiento de mis datos según su política de datos.';
+      // Mensaje ordenado para que el comercial tenga todo a la vista (*negrita* de WhatsApp)
+      var text = 'Hola OMBU, quiero empezar mi proyecto.\n' +
+        '\n*Nombre:* ' + t('nombre') + ' ' + t('apellido') +
+        '\n*Ciudad:* ' + t('ciudad') +
+        '\n*Espacio:* ' + espacio +
+        '\n*Celular:* ' + t('celular') +
+        (t('mensaje') ? '\n*Mi idea:* ' + t('mensaje') : '') +
+        '\n\nAutorizo el tratamiento de mis datos según su política de datos.';
       var enlace = waLink(text);
-      window.open(enlace, '_blank', 'noopener');
+      // En computador va directo al chat de WhatsApp Web, sin la página intermedia de wa.me;
+      // en el celular wa.me abre la aplicación.
+      var movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+      window.open(movil ? enlace : 'https://web.whatsapp.com/send?phone=' + WA + '&text=' + encodeURIComponent(text), '_blank', 'noopener');
       $('#form-wa').href = enlace;
+      var ok = $('#form-ok');
+      form.hidden = true; ok.hidden = false; ok.focus();
       // Copia en el admin de WordPress (Contenido OMBU → Solicitudes)
       if (document.body.dataset.form) {
         fetch(document.body.dataset.form, {

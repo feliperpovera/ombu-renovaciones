@@ -149,6 +149,7 @@ function ombu_head($seo, $og = 'website', $extra = '') {
     $d = e($seo['descripcion'] ?? '');
     $A = ombu_a();
     $og_img = ombu_a('img/og-sitio.jpg');
+    $v = OMBU_VERSION;
     return <<<HTML
 <!doctype html>
 <html lang="es" class="no-js">
@@ -170,9 +171,9 @@ function ombu_head($seo, $og = 'website', $extra = '') {
   <link rel="apple-touch-icon" href="{$A}img/apple-touch-icon.png">
   <link rel="preload" href="{$A}fonts/poppins-900.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="{$A}fonts/poppins-300.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{$A}css/brand.css">
-  <link rel="stylesheet" href="{$A}css/sitio.css">
-  <link rel="stylesheet" href="{$A}css/blog.css">
+  <link rel="stylesheet" href="{$A}css/brand.css?v={$v}">
+  <link rel="stylesheet" href="{$A}css/sitio.css?v={$v}">
+  <link rel="stylesheet" href="{$A}css/blog.css?v={$v}">
 {$extra}  <script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 
@@ -402,8 +403,14 @@ function ombu_phero($o, $migas, $extra = '') {
     $m = implode('<span aria-hidden="true">/</span>', $m);
     $titulo = tit($o);
     $texto = en_linea($o['texto'] ?? '');
+    $clase = $media = '';
+    if (!empty($o['foto'])) {
+        $clase = ' bhero--foto on-dark';
+        $media = '<div class="bhero__media" aria-hidden="true">' . foto($o['foto'], '', '100vw', false) . '</div>';
+    }
     return <<<HTML
-  <section class="bhero" aria-labelledby="page-title">
+  <section class="bhero{$clase}" aria-labelledby="page-title">
+    {$media}
     <div class="wrap">
       <nav class="crumbs" aria-label="Ruta">{$m}</nav>
       <h1 class="display bhero__title" id="page-title">{$titulo}</h1>
@@ -570,7 +577,8 @@ function sec_faq($enlace = false) {
 ';
 }
 
-function ombu_banda($cta = null, $href = 'contacto.html') {
+/** Banda final: el botón abre WhatsApp con un mensaje ya escrito ($mensaje, o el de «Datos generales»). */
+function ombu_banda($cta = null, $mensaje = '') {
     $o = ombu_gen()['banda'] ?? [];
     $img = '';
     if ($i = ombu_foto_info($o['foto'] ?? '')) $img = '<img src="' . e($i[3]) . '" width="' . $i[1] . '" height="' . $i[2] . '" loading="lazy" decoding="async" alt="">';
@@ -581,7 +589,7 @@ function ombu_banda($cta = null, $href = 'contacto.html') {
     <div class="wrap band__in reveal">
       <h2 class="band__title display" id="band-title">' . tit($o) . '</h2>
       <p class="lead">' . e($o['texto'] ?? '') . '</p>
-      <a class="btn btn--light btn--lg" href="' . e(ombu_u($href)) . '">' . e($cta ?: ($o['boton'] ?? '')) . ' ' . ico('i-arrow') . '</a>
+      <a class="btn btn--light btn--lg" href="' . e($mensaje ? ombu_wa() . '?text=' . rawurlencode($mensaje) : ombu_wa_cotizar()) . '" target="_blank" rel="noopener">' . ico('i-wa') . ' ' . e($cta ?: ($o['boton'] ?? '')) . '</a>
     </div>
   </section>
 ';
@@ -819,7 +827,7 @@ function pag_servicio($s) {
   </section>
 ' . $catalogo . '
 ' . sec_servicios(ombu_pag('servicios')['otros'], '', array_merge([$s['url']], $s['ocultar'] ?? [])) . '
-' . ombu_banda($s['cta'] ?? null, $cta);
+' . ombu_banda($s['cta'] ?? null, 'Hola OMBU, me interesa el servicio de ' . $s['nombre'] . ' y quiero contarles sobre mi proyecto.');
     return ombu_pagina(['titulo' => $s['nombre'] . ' · Servicios OMBU Renovaciones', 'descripcion' => $s['texto'] ?? ''], 'svc-' . $s['url'], 'servicio', $cuerpo);
 }
 
