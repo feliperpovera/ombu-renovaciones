@@ -43,6 +43,7 @@ add_action('parse_request', function ($wp) {
     if ($r && $r[0] === 'redirigir') { wp_safe_redirect($r[1], 301); exit; }
     if ($r) {
         status_header(200);
+        nocache_headers(); // si no, Hostinger guarda la página 7 días y los cambios del editor no se ven
         header($r[0] === 'xml' ? 'Content-Type: application/xml; charset=utf-8' : 'Content-Type: text/html; charset=utf-8');
         echo ($r[1])();
         exit;
