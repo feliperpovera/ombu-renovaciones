@@ -9,15 +9,15 @@
   "equipo": {
     "fotos": [
       {
-        "foto": "",
+        "foto": "generica-reuniones-de-diseno.webp",
         "texto": "Reuniones de diseño"
       },
       {
-        "foto": "",
+        "foto": "generica-visitas-de-obra.webp",
         "texto": "Visitas de obra"
       },
       {
-        "foto": "",
+        "foto": "generica-ejecucion.webp",
         "texto": "Ejecución"
       }
     ],

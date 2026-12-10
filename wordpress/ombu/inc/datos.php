@@ -42,7 +42,12 @@ function ombu_tabla($tabla) {
         $v = ombu_semilla($tabla);
         add_option('ombu_' . $tabla, $v, '', false);
     } elseif ($tabla === 'paginas') {
-        $v = ombu_completar($v, ombu_semilla('paginas'));
+        $ini = ombu_semilla('paginas');
+        $v = ombu_completar($v, $ini);
+        // «Nuestro equipo»: las casillas sin foto muestran una genérica hasta que OMBU suba la suya
+        foreach ($v['nosotros']['equipo']['fotos'] ?? [] as $i => $x) {
+            if (empty($x['foto'])) $v['nosotros']['equipo']['fotos'][$i]['foto'] = $ini['nosotros']['equipo']['fotos'][$i]['foto'] ?? '';
+        }
     }
     return $cache[$tabla] = $v;
 }
