@@ -9,6 +9,16 @@
   var body = document.body;
   var ROOT = body.dataset.root || './';          // ruta hasta la carpeta que contiene assets/
 
+  /* ---------- WhatsApp directo ----------
+     En computador los botones abren el chat en WhatsApp Web, sin la página intermedia de wa.me.
+     En el celular wa.me ya abre la aplicación. */
+  var movil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+  if (!movil) document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="https://wa.me/"]');
+    var m = a && a.href.match(/wa\.me\/(\d+)(?:\?text=(.*))?$/);   // sin número = compartir: se deja igual
+    if (m) a.href = 'https://web.whatsapp.com/send?phone=' + m[1] + (m[2] ? '&text=' + m[2] : '');
+  });
+
   /* ---------- Encabezado ---------- */
   var hdr = $('#hdr');
   var hero = $('.hero');

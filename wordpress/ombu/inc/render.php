@@ -276,7 +276,8 @@ HTML;
 function ombu_pie() {
     $P = ombu_gen()['pie'] ?? [];
     $links = '';
-    foreach (OMBU_MENU as [$k, $t, $p]) $links .= '        <li><a href="' . ombu_u($p) . '">' . $t . "</a></li>\n";
+    // Al formulario solo lleva el «Contacto» del encabezado; el del pie abre WhatsApp
+    foreach (OMBU_MENU as [$k, $t, $p]) $links .= '        <li><a href="' . ($k === 'contacto' ? e(ombu_wa_cotizar()) . '" target="_blank" rel="noopener' : ombu_u($p)) . '">' . $t . "</a></li>\n";
     $legales = '';
     foreach (OMBU_LEGALES as $f => $t) $legales .= '<a href="' . ombu_u('legal/' . $f . '.html') . '">' . $t . '</a>';
     $logo = ombu_a('img/marca.svg#ombu-logo');
@@ -284,7 +285,7 @@ function ombu_pie() {
     $frase_em = e($P['frase_em'] ?? '');
     $derechos = e($P['derechos'] ?? '');
     $redes = ombu_redes();
-    $wa = ombu_wa();
+    $wa = e(ombu_wa_cotizar());
     $i_wa = ico('i-wa');
     $admin = admin_url('admin.php?page=ombu');
     return <<<HTML
@@ -563,7 +564,7 @@ function sec_faq($enlace = false) {
           <p>' . en_linea($f['respuesta']) . '</p>
         </details>' . "\n";
     }
-    $mas = $enlace ? "\n" . '        <p class="faq__more">¿Tienes otra pregunta? <a href="' . ombu_u('contacto.html') . '">Escríbenos</a></p>' : '';
+    $mas = $enlace ? "\n" . '        <p class="faq__more">¿Tienes otra pregunta? <a href="' . e(ombu_wa_cotizar()) . '" target="_blank" rel="noopener">Escríbenos</a></p>' : '';
     return '  <section class="sec faq" id="preguntas" aria-labelledby="faq-title">
     <div class="wrap faq__grid">
       <div class="sec__head reveal">
@@ -683,7 +684,7 @@ function pag_inicio() {
       <h1 class="hero__title display" id="hero-title">' . tit($h) . '</h1>
       <p class="hero__lead">' . e($h['texto'] ?? '') . '</p>
       <div class="hero__ctas">
-        <a class="btn btn--light btn--lg" href="' . ombu_u('contacto.html') . '">' . e($h['boton'] ?? '') . ' ' . ico('i-arrow') . '</a>
+        <a class="btn btn--light btn--lg" href="' . e(ombu_wa_cotizar()) . '" target="_blank" rel="noopener">' . ico('i-wa') . ' ' . e($h['boton'] ?? '') . '</a>
         <a class="btn btn--ghost btn--lg" href="' . ombu_u('proyectos.html') . '">' . e($h['boton2'] ?? '') . '</a>
       </div>
       <ul class="hero__trust" aria-label="Garantías">
@@ -798,7 +799,7 @@ function pag_servicio($s) {
   </section>
 ';
     }
-    $cta = 'contacto.html?servicio=' . rawurlencode($s['nombre']);
+    $mensaje = 'Hola OMBU, quiero hablar con ustedes sobre el servicio de ' . $s['nombre'] . ' para mi espacio. ¿Cómo empezamos?';
     $media = !empty($s['foto']) ? foto($s['foto'], $s['alt'] ?? '', '(min-width: 960px) 560px, 100vw', false) : pendiente('Foto pendiente');
     $n = 1;
     foreach (ombu_servicios() as $i => $x) if ($x['url'] === $s['url']) $n = $i + 1;
@@ -809,7 +810,7 @@ function pag_servicio($s) {
         <p class="eyebrow">' . sprintf('%02d', $n) . ' · ' . e($s['nombre']) . '</p>
         <h1 class="display shero__title" id="page-title">' . tit($s) . '</h1>
         <p class="lead">' . e($s['texto'] ?? '') . '</p>
-        <a class="btn btn--lg shero__cta" href="' . e(ombu_u($cta)) . '">' . e($s['cta'] ?? '') . ' ' . ico('i-arrow') . '</a>
+        <a class="btn btn--lg shero__cta" href="' . e(ombu_wa() . '?text=' . rawurlencode($mensaje)) . '" target="_blank" rel="noopener">' . ico('i-wa') . ' ' . e($s['cta'] ?? '') . '</a>
       </div>
       <figure class="shero__media">' . $media . '</figure>
     </div>
@@ -827,7 +828,7 @@ function pag_servicio($s) {
   </section>
 ' . $catalogo . '
 ' . sec_servicios(ombu_pag('servicios')['otros'], '', array_merge([$s['url']], $s['ocultar'] ?? [])) . '
-' . ombu_banda($s['cta'] ?? null, 'Hola OMBU, me interesa el servicio de ' . $s['nombre'] . ' y quiero contarles sobre mi proyecto.');
+' . ombu_banda($s['cta'] ?? null, $mensaje);
     return ombu_pagina(['titulo' => $s['nombre'] . ' · Servicios OMBU Renovaciones', 'descripcion' => $s['texto'] ?? ''], 'svc-' . $s['url'], 'servicio', $cuerpo);
 }
 
@@ -865,7 +866,7 @@ function pag_contacto() {
         <h1 class="display bhero__title" id="page-title">' . tit($o) . '</h1>
         <p class="lead">' . e($o['texto'] ?? '') . '</p>
         <ul class="channels" role="list">
-          <li><a class="channel" href="' . ombu_wa() . '" target="_blank" rel="noopener"><span class="channel__ico">' . ico('i-wa') . '</span><span><small>WhatsApp</small>' . e($C['whatsapp'] ?? '') . '</span></a></li>
+          <li><a class="channel" href="' . e(ombu_wa_cotizar()) . '" target="_blank" rel="noopener"><span class="channel__ico">' . ico('i-wa') . '</span><span><small>WhatsApp</small>' . e($C['whatsapp'] ?? '') . '</span></a></li>
           <li><a class="channel" href="' . e($C['instagram_url'] ?? '') . '" target="_blank" rel="noopener"><span class="channel__ico">' . ico('i-ig') . '</span><span><small>Instagram</small>' . e($C['instagram_txt'] ?? '') . '</span></a></li>
           <li><div class="channel"><span class="channel__ico">' . ico('i-pin') . '</span><span><small>Ubicación</small>' . e($C['ubicacion'] ?? '') . '</span></div></li>
         </ul>
@@ -993,8 +994,7 @@ function pag_articulo($a) {
         <h2 class="cta-box__title" id="cta-title">¿Quieres transformar <em>tu espacio?</em></h2>
         <p>Cuéntanos qué tienes en mente. La primera reunión es gratuita.</p>
         <div class="cta-box__btns">
-          <a class="btn btn--light btn--lg" href="' . ombu_u('contacto.html') . '">Empezar mi proyecto ' . ico('i-arrow') . '</a>
-          <a class="btn btn--ghost btn--lg" href="' . e(ombu_wa_cotizar()) . '" target="_blank" rel="noopener">' . ico('i-wa') . ' WhatsApp</a>
+          <a class="btn btn--light btn--lg" href="' . e(ombu_wa_cotizar()) . '" target="_blank" rel="noopener">' . ico('i-wa') . ' Empezar mi proyecto</a>
         </div>
       </div>
     </section>

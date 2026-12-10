@@ -44,6 +44,10 @@ function ombu_tabla($tabla) {
     } elseif ($tabla === 'paginas') {
         $ini = ombu_semilla('paginas');
         $v = ombu_completar($v, $ini);
+        // Mensaje de WhatsApp inicial anterior, si OMBU no lo ha cambiado: pasa al nuevo
+        if (($v['general']['contacto']['mensaje_whatsapp'] ?? '') === 'Hola OMBU, quiero cotizar la renovación de mi espacio.') {
+            $v['general']['contacto']['mensaje_whatsapp'] = $ini['general']['contacto']['mensaje_whatsapp'];
+        }
         // «Nuestro equipo»: las casillas sin foto muestran una genérica hasta que OMBU suba la suya
         foreach ($v['nosotros']['equipo']['fotos'] ?? [] as $i => $x) {
             if (empty($x['foto'])) $v['nosotros']['equipo']['fotos'][$i]['foto'] = $ini['nosotros']['equipo']['fotos'][$i]['foto'] ?? '';

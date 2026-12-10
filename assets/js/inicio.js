@@ -12,6 +12,13 @@
 
   function waLink(text) { return 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text); }
 
+  // ponytail: portadas viejas guardadas en la CDN de Hostinger (vencen el 17-dic-2026): sus botones aún iban al
+  // formulario. En las páginas nuevas no encuentra nada que cambiar. Quitar después de esa fecha.
+  $$('.hero__ctas a[href*="contacto.html"], .band a[href*="contacto.html"], .faq__more a[href*="contacto.html"], .ftr__nav a[href*="contacto.html"]').forEach(function (a) {
+    a.href = waLink('Hola OMBU, quiero hablar con ustedes para transformar mi espacio. ¿Cómo empezamos?');
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
   /* Pequeña oscilación del divisor para que se entienda que se desliza */
   function hint(setPos, dur, amp, delay) {
     if (reduceMotion) return function () {};
