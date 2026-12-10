@@ -767,6 +767,7 @@ body.ck-open .fab { opacity: 0; pointer-events: none; }
 .ph--cmp { aspect-ratio: 1; }
 .ph--sq { aspect-ratio: 1; }
 .team__grid { list-style: none; display: grid; gap: 1rem; }
+.team__grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
 .team__grid p { margin-top: .6rem; font-size: var(--fs-sm); font-weight: 500; }
 
 /* Galerías de proyectos */
